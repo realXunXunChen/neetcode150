@@ -1,0 +1,31 @@
+
+#include <vector>
+#include <string>
+
+class Codec {
+public:
+    // Encodes a list of strings to a single string.
+    std::string encode(std::vector<std::string>& strs) {
+        std::string encoded_string;
+        for (const std::string& s : strs) {
+            encoded_string += std::to_string(s.length()) + "#" + s;
+        }
+        return encoded_string;
+    }
+
+    // Decodes a single string to a list of strings.
+    std::vector<std::string> decode(std::string s) {
+        std::vector<std::string> decoded_strings;
+        int i = 0;
+        while (i < s.length()) {
+            int j = i;
+            while (s[j] != '#') {
+                j++;
+            }
+            int length = std::stoi(s.substr(i, j - i));
+            decoded_strings.push_back(s.substr(j + 1, length));
+            i = j + 1 + length;
+        }
+        return decoded_strings;
+    }
+};
